@@ -1,0 +1,669 @@
+{
+	"info": {
+		"_postman_id": "249581bd-7669-4d6a-a11a-833e3462891a",
+		"name": "Testare autentificare client Readly",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29482897"
+	},
+	"item": [
+		{
+			"name": "AdminAuthenticationRequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user autenticated successfully, now it has access to its api-based roles', () => {\r",
+							"  pm.expect(pm.response.json()).to.have.property('access_token');\r",
+							"  const responseJson = pm.response.json();\r",
+							"  const access_token = responseJson.access_token;\r",
+							"\r",
+							"  pm.environment.set(\"authToken\", access_token);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJMQTRVMTZuNHZfb0g5MDdOOFJCYnJ2YUVCQUYtWlA2S1hIcDZTQzhsT1pvIn0.eyJleHAiOjE3NjU3MTUyODIsImlhdCI6MTc2NTcxNDk4MiwianRpIjoib25ydHJvOjU0YTczNWFhLWRkMmEtMzQ3MS03ZTM1LTM5YzQ4OTAyMDQzNyIsImlzcyI6Imh0dHA6Ly9rZXljbG9hazo4MDgwL3JlYWxtcy9yZWFkbHktcmVhbG0iLCJzdWIiOiI1M2I1NWI0Yi1hOTZhLTQ5YzMtYTQyYy1kNDA3MjkzZmExMGYiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJyZWFkbHktY2xpZW50Iiwic2lkIjoiNjEzYzExZWItZjFjYS01MjA3LWUwZTItMWQzNmNjZjgzNDE1IiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vbG9jYWxob3N0OjgwODEiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImFkbWluIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsicmVhZGx5LWNsaWVudCI6eyJyb2xlcyI6WyJjbGllbnQtYWRtaW4iXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJBbGV4YW5kcnUtTWloYWlsIFBvZ2FuIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWxleGFuZHJ1LnBvZ2FuIiwiZ2l2ZW5fbmFtZSI6IkFsZXhhbmRydS1NaWhhaWwiLCJmYW1pbHlfbmFtZSI6IlBvZ2FuIiwiZW1haWwiOiJhbGV4cG9nYW4yMDAzQGdtYWlsLmNvbSJ9.zK2bMG75FkdK2DCL4MobB6jWvpwkGK7XXa8gD62QIEduZpaI0dT7PNb2RyunVL9G2rqk_3ETTG_9TG0L3yF5gCX433zUlwtuLMHZZqE5LjkAt8pQs_lW10SKxsP4A-k0U-oqF4d_7m_poqWqco3Oq2WozUpxBnXRMrzl9myV16jJCDQPwtLVPmFTM1lgJtVrl24Xq7obFb-v_GAsMUUw6DYg8m-kxr1D_n6QilSRNTibeCW6b1MXB2HXXtBxEJnmLnX0om8WPsBnOcmiXcvI9sJa-EzWCk2AYLsvus48yTDWvrhr_zS5Qjg1Uco5YGsMHCBIol5gTw8vpMwCMzte3Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJCYzBTZEJMRGdwWVNzdVNOY0lXLXdRNkpLclhJZXUzOERxVndHTGFJWEg0In0.eyJleHAiOjE3NjU2Nzc5NTIsImlhdCI6MTc2NTY3NzY1MiwianRpIjoib25ydHJvOmZiM2FlMjkwLTQwYzctNWM5ZC02MmYzLTQ4ZDUzMTQyNmY2YyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvcmVhZGx5LXJlYWxtIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6IjRkMjE5ZDAxLTA5YzktNGE3Yy1iMDk1LWNmNWY4MGJlYmUwZCIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlYWRseS1jbGllbnQiLCJzaWQiOiI5MzIzM2ZlYi0xOTVhLWU1MjYtMTQwMS1iNWNjODQxMWRmYzgiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbImh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1yZWFkbHktcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsImFkbWluIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6ImVtYWlsIHByb2ZpbGUiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJhbHQgdXNlciIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsdHVzZXIiLCJnaXZlbl9uYW1lIjoiYWx0IiwiZmFtaWx5X25hbWUiOiJ1c2VyIiwiZW1haWwiOiJhbHR1c2VyQGdtYWlsLmNvbSJ9.aZ7lq3taSdIsJVxIeKU8s0dGWdCoSYxBZTl0AgZLgYsgHYiueCo2QsKu3_3Ku1W9HPAwi9WJqEqmFPWRC1iOnRlCGk0fx35iTAquTI8XzR5Y0BO_UIu8oP05JXsDZEnp4b8X6KoazHt179S2NhKCNSg1MmD3skpo2UoCVFQ0i_in5WlMB8L-a0QKwN_fhDw-y4tUoyrY9E1xNDxHsGYd-d1LNWoF-nBCzL5xGT75Su2E_-mPODoM01nslig88NTmr9EyeFZ5atXV2-RVCk0YuYSibmh5ej_wsKiwc_iZe9U803cVe9GR5GTG_V0jjgHNnQFxsHnGs6y4fqW9_1z_Hg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "readly-client",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "alexandru.pogan",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "Alexandru!",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/readly-realm/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"readly-realm",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AdminToAdminAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user connected to its specific api', () => {\r",
+							"  pm.expect(pm.response === \"Hello from Authentication Service\");\r",
+							"\r",
+							"  console.log(pm.environment.get(\"authToken\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-admin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-admin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AdminToAuthorAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user connected to its specific api', () => {\r",
+							"  pm.expect(pm.response.status === 403);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-author",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-author"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AdminToClientAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user didn\\'t connect to another user api', () => {\r",
+							"  pm.expect(pm.response.status === 403);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-client",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-client"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AuthorAuthenticationRequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user autenticated successfully, now it has access to its api-based roles', () => {\r",
+							"  pm.expect(pm.response.json()).to.have.property('access_token');\r",
+							"  const responseJson = pm.response.json();\r",
+							"  const access_token = responseJson.access_token;\r",
+							"\r",
+							"  pm.environment.set(\"authTokenAuthor\", access_token);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJMQTRVMTZuNHZfb0g5MDdOOFJCYnJ2YUVCQUYtWlA2S1hIcDZTQzhsT1pvIn0.eyJleHAiOjE3NjU3MTUyODIsImlhdCI6MTc2NTcxNDk4MiwianRpIjoib25ydHJvOjU0YTczNWFhLWRkMmEtMzQ3MS03ZTM1LTM5YzQ4OTAyMDQzNyIsImlzcyI6Imh0dHA6Ly9rZXljbG9hazo4MDgwL3JlYWxtcy9yZWFkbHktcmVhbG0iLCJzdWIiOiI1M2I1NWI0Yi1hOTZhLTQ5YzMtYTQyYy1kNDA3MjkzZmExMGYiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJyZWFkbHktY2xpZW50Iiwic2lkIjoiNjEzYzExZWItZjFjYS01MjA3LWUwZTItMWQzNmNjZjgzNDE1IiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vbG9jYWxob3N0OjgwODEiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImFkbWluIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsicmVhZGx5LWNsaWVudCI6eyJyb2xlcyI6WyJjbGllbnQtYWRtaW4iXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJBbGV4YW5kcnUtTWloYWlsIFBvZ2FuIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWxleGFuZHJ1LnBvZ2FuIiwiZ2l2ZW5fbmFtZSI6IkFsZXhhbmRydS1NaWhhaWwiLCJmYW1pbHlfbmFtZSI6IlBvZ2FuIiwiZW1haWwiOiJhbGV4cG9nYW4yMDAzQGdtYWlsLmNvbSJ9.zK2bMG75FkdK2DCL4MobB6jWvpwkGK7XXa8gD62QIEduZpaI0dT7PNb2RyunVL9G2rqk_3ETTG_9TG0L3yF5gCX433zUlwtuLMHZZqE5LjkAt8pQs_lW10SKxsP4A-k0U-oqF4d_7m_poqWqco3Oq2WozUpxBnXRMrzl9myV16jJCDQPwtLVPmFTM1lgJtVrl24Xq7obFb-v_GAsMUUw6DYg8m-kxr1D_n6QilSRNTibeCW6b1MXB2HXXtBxEJnmLnX0om8WPsBnOcmiXcvI9sJa-EzWCk2AYLsvus48yTDWvrhr_zS5Qjg1Uco5YGsMHCBIol5gTw8vpMwCMzte3Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJCYzBTZEJMRGdwWVNzdVNOY0lXLXdRNkpLclhJZXUzOERxVndHTGFJWEg0In0.eyJleHAiOjE3NjU2Nzc5NTIsImlhdCI6MTc2NTY3NzY1MiwianRpIjoib25ydHJvOmZiM2FlMjkwLTQwYzctNWM5ZC02MmYzLTQ4ZDUzMTQyNmY2YyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvcmVhZGx5LXJlYWxtIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6IjRkMjE5ZDAxLTA5YzktNGE3Yy1iMDk1LWNmNWY4MGJlYmUwZCIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlYWRseS1jbGllbnQiLCJzaWQiOiI5MzIzM2ZlYi0xOTVhLWU1MjYtMTQwMS1iNWNjODQxMWRmYzgiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbImh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1yZWFkbHktcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsImFkbWluIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6ImVtYWlsIHByb2ZpbGUiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJhbHQgdXNlciIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsdHVzZXIiLCJnaXZlbl9uYW1lIjoiYWx0IiwiZmFtaWx5X25hbWUiOiJ1c2VyIiwiZW1haWwiOiJhbHR1c2VyQGdtYWlsLmNvbSJ9.aZ7lq3taSdIsJVxIeKU8s0dGWdCoSYxBZTl0AgZLgYsgHYiueCo2QsKu3_3Ku1W9HPAwi9WJqEqmFPWRC1iOnRlCGk0fx35iTAquTI8XzR5Y0BO_UIu8oP05JXsDZEnp4b8X6KoazHt179S2NhKCNSg1MmD3skpo2UoCVFQ0i_in5WlMB8L-a0QKwN_fhDw-y4tUoyrY9E1xNDxHsGYd-d1LNWoF-nBCzL5xGT75Su2E_-mPODoM01nslig88NTmr9EyeFZ5atXV2-RVCk0YuYSibmh5ej_wsKiwc_iZe9U803cVe9GR5GTG_V0jjgHNnQFxsHnGs6y4fqW9_1z_Hg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "readly-client",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "ana.blandiana",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "AnaBlandiana!",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/readly-realm/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"readly-realm",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AuthorToAdminAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user connected to its specific api', () => {\r",
+							"  pm.expect(pm.response === \"Hello from Authentication Service\");\r",
+							"\r",
+							"  console.log(pm.environment.get(\"authToken\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authTokenAuthor}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-admin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-admin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AuthorToAuthorAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user connected to its specific api', () => {\r",
+							"  pm.expect(pm.response.status === 403);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authTokenAuthor}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-author",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-author"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AuthorToClientAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user didn\\'t connect to another user api', () => {\r",
+							"  pm.expect(pm.response.status === 403);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-client",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-client"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ClientAuthenticationRequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user autenticated successfully, now it has access to its api-based roles', () => {\r",
+							"  pm.expect(pm.response.json()).to.have.property('access_token');\r",
+							"  const responseJson = pm.response.json();\r",
+							"  const access_token = responseJson.access_token;\r",
+							"\r",
+							"  pm.environment.set(\"authToken\", access_token);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJMQTRVMTZuNHZfb0g5MDdOOFJCYnJ2YUVCQUYtWlA2S1hIcDZTQzhsT1pvIn0.eyJleHAiOjE3NjU3MTUyODIsImlhdCI6MTc2NTcxNDk4MiwianRpIjoib25ydHJvOjU0YTczNWFhLWRkMmEtMzQ3MS03ZTM1LTM5YzQ4OTAyMDQzNyIsImlzcyI6Imh0dHA6Ly9rZXljbG9hazo4MDgwL3JlYWxtcy9yZWFkbHktcmVhbG0iLCJzdWIiOiI1M2I1NWI0Yi1hOTZhLTQ5YzMtYTQyYy1kNDA3MjkzZmExMGYiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJyZWFkbHktY2xpZW50Iiwic2lkIjoiNjEzYzExZWItZjFjYS01MjA3LWUwZTItMWQzNmNjZjgzNDE1IiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vbG9jYWxob3N0OjgwODEiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImFkbWluIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsicmVhZGx5LWNsaWVudCI6eyJyb2xlcyI6WyJjbGllbnQtYWRtaW4iXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJBbGV4YW5kcnUtTWloYWlsIFBvZ2FuIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWxleGFuZHJ1LnBvZ2FuIiwiZ2l2ZW5fbmFtZSI6IkFsZXhhbmRydS1NaWhhaWwiLCJmYW1pbHlfbmFtZSI6IlBvZ2FuIiwiZW1haWwiOiJhbGV4cG9nYW4yMDAzQGdtYWlsLmNvbSJ9.zK2bMG75FkdK2DCL4MobB6jWvpwkGK7XXa8gD62QIEduZpaI0dT7PNb2RyunVL9G2rqk_3ETTG_9TG0L3yF5gCX433zUlwtuLMHZZqE5LjkAt8pQs_lW10SKxsP4A-k0U-oqF4d_7m_poqWqco3Oq2WozUpxBnXRMrzl9myV16jJCDQPwtLVPmFTM1lgJtVrl24Xq7obFb-v_GAsMUUw6DYg8m-kxr1D_n6QilSRNTibeCW6b1MXB2HXXtBxEJnmLnX0om8WPsBnOcmiXcvI9sJa-EzWCk2AYLsvus48yTDWvrhr_zS5Qjg1Uco5YGsMHCBIol5gTw8vpMwCMzte3Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJCYzBTZEJMRGdwWVNzdVNOY0lXLXdRNkpLclhJZXUzOERxVndHTGFJWEg0In0.eyJleHAiOjE3NjU2Nzc5NTIsImlhdCI6MTc2NTY3NzY1MiwianRpIjoib25ydHJvOmZiM2FlMjkwLTQwYzctNWM5ZC02MmYzLTQ4ZDUzMTQyNmY2YyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvcmVhZGx5LXJlYWxtIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6IjRkMjE5ZDAxLTA5YzktNGE3Yy1iMDk1LWNmNWY4MGJlYmUwZCIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlYWRseS1jbGllbnQiLCJzaWQiOiI5MzIzM2ZlYi0xOTVhLWU1MjYtMTQwMS1iNWNjODQxMWRmYzgiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbImh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1yZWFkbHktcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsImFkbWluIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6ImVtYWlsIHByb2ZpbGUiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJhbHQgdXNlciIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsdHVzZXIiLCJnaXZlbl9uYW1lIjoiYWx0IiwiZmFtaWx5X25hbWUiOiJ1c2VyIiwiZW1haWwiOiJhbHR1c2VyQGdtYWlsLmNvbSJ9.aZ7lq3taSdIsJVxIeKU8s0dGWdCoSYxBZTl0AgZLgYsgHYiueCo2QsKu3_3Ku1W9HPAwi9WJqEqmFPWRC1iOnRlCGk0fx35iTAquTI8XzR5Y0BO_UIu8oP05JXsDZEnp4b8X6KoazHt179S2NhKCNSg1MmD3skpo2UoCVFQ0i_in5WlMB8L-a0QKwN_fhDw-y4tUoyrY9E1xNDxHsGYd-d1LNWoF-nBCzL5xGT75Su2E_-mPODoM01nslig88NTmr9EyeFZ5atXV2-RVCk0YuYSibmh5ej_wsKiwc_iZe9U803cVe9GR5GTG_V0jjgHNnQFxsHnGs6y4fqW9_1z_Hg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "readly-client",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "gigel.costel",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "GigelCostel!",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/readly-realm/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"readly-realm",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ClientToAdminAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user connected to its specific api', () => {\r",
+							"  pm.expect(pm.response === \"Hello from Authentication Service\");\r",
+							"\r",
+							"  console.log(pm.environment.get(\"authToken\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authTokenClient}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-admin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-admin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ClientToAuthorAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user connected to its specific api', () => {\r",
+							"  pm.expect(pm.response.status === 403);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-author",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-author"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ClientToClientAPI",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('The user didn\\'t connect to another user api', () => {\r",
+							"  pm.expect(pm.response.status === 403);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/hello-client",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"hello-client"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
