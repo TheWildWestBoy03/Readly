@@ -1,0 +1,35 @@
+.welcome-container {
+    width: 100vw;
+    height: 75vh;
+    background: rgb(30, 30, 30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+.welcome-container > span {
+    color: gainsboro;
+    font-family: 'Franklin Gothic Heavy', 'Arial Narrow', Arial, sans-serif;
+    font-size: 5vh;
+    padding: 0 5px;
+}
+
+.welcome-page-main-section {
+    padding: 48px 32px;
+    background: white;
+    width: 100vw;
+    height: fit-content;
+}
+
+.welcome-page-main-section h1 {
+    font-weight: 700;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 30px;
+}
+
+.welcome-page-main-section a {
+    text-decoration: none;
+    color: black;
+}
