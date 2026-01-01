@@ -21,6 +21,7 @@ spring:
         provider:
           keycloak:
             issuer-uri: http://keycloak:8080/realms/readly-realm
+            user-name-attribute: preferred_username
 logging:
   level:
     org.springframework.security: DEBUG
