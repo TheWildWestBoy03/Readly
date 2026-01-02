@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\authentication-service",
+    "\\authentication-service\\src",
+    "\\authentication-service\\src\\main",
+    "\\authentication-service\\src\\main\\java",
+    "\\authentication-service\\src\\main\\java\\com",
+    "\\authentication-service\\src\\main\\java\\com\\example",
+    "\\authentication-service\\src\\main\\java\\com\\example\\authentication_service",
+    "\\authentication-service\\src\\main\\java\\com\\example\\authentication_service\\config",
+    "\\frontend"
+  ],
+  "SelectedNode": "\\authentication-service\\src\\main\\java\\com\\example\\authentication_service\\config\\SecurityConfig.java",
+  "PreviewInSolutionExplorer": false
+}

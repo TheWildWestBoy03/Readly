@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import "../styles/BooksPage.css"
 import type Book from "../../../objects/Book";
 import { useKeycloak } from "@react-keycloak/web";
+import BookCard from "./BookCard";
 
 export default function BooksPage(){
     const [books, setBooks] = useState<Book[]>([]);
@@ -25,14 +26,7 @@ export default function BooksPage(){
             <div className="books-page-container">
                 {books.length === 0 && <span>Loading</span>}
                 {books.length > 0 && books.map((book) => {
-                    return <div className="books-card">
-                        <img src={book.cover} className="cover-image"></img>
-                        <div className="book-information">
-                            <p className="book-title">{book.title}</p>
-                            <p className="book-author">{book.author}</p>
-                        </div>
-                        <button className="add-to-cart-button">Add To Cart</button>
-                    </div>
+                    return <BookCard book={book}/>
                 })}
 
             </div>

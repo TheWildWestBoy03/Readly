@@ -6,22 +6,25 @@ import BooksPage from './components/books-page/templates/BooksPage';
 import WelcomePage from './components/welcome-page/templates/WelcomePage';
 import { ReactKeycloakProvider, useKeycloak } from '@react-keycloak/web';
 import keycloak from './components/Keycloak';
-import { useEffect } from 'react';
+
+const initOptions = {
+  onLoad: 'check-sso',
+  redirectUri: window.location.origin + window.location.pathname
+}
 
 function App() {
   return (
     <>
-      <ReactKeycloakProvider authClient={keycloak}>
+      <ReactKeycloakProvider authClient={keycloak} initOptions={initOptions}>
         <BrowserRouter>
           <Routes>
             <Route element={<Header />}>
               <Route index path='/' element={<WelcomePage />} />
-              <Route path='/home' element={<ProfilePage />} />
+              <Route path='/dashboard' element={<ProfilePage />} />
               <Route path='/books' element={<BooksPage />} />  
             </Route>
           </Routes>      
         </BrowserRouter>
-        <SecuredContent />
       </ReactKeycloakProvider>
     </>
   )

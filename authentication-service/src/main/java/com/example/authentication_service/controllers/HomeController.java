@@ -20,7 +20,6 @@ public class HomeController {
         model.addAttribute("name", principal.getFullName());
         model.addAttribute("roles", principal.getAuthorities());
 
-        System.out.println(client.getAccessToken().getTokenValue());
         return "home";
     }
     @GetMapping("/login")

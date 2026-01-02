@@ -8,7 +8,11 @@ import axios from 'axios';
 export default function Header() {
     const {keycloak} = useKeycloak();
     
-    async function handleLogin() {
+    function handleLogout() {
+        keycloak?.logout();
+    }
+
+    function handleLogin() {
         console.log("LOGGING IN...");
         
         if (keycloak.authenticated === false) {
@@ -16,12 +20,6 @@ export default function Header() {
         }
 
         console.log(keycloak.token);
-
-        const config = {
-            headers: { Authorization: `Bearer ${keycloak.token}` }
-        };
-        const result = await axios.post("http://localhost:8082/api/v1/books/add-books", {}, config);
-        console.log(result.data);
     }
     
     return (
@@ -35,8 +33,9 @@ export default function Header() {
                     </button>
                 </div>
                 <nav className="navigation-container">
-                    <li>Help</li>
-                    <li onClick={() => handleLogin()}>Login</li>
+                    {keycloak.authenticated === true && <li><a href="/dashboard">{keycloak.tokenParsed?.preferred_username}</a></li>}
+                    {keycloak.authenticated === false && <li onClick={() => handleLogin()}>Login</li>}
+                    {keycloak.authenticated === true && <li onClick={() => handleLogout()}>Logout</li>}
                     <li>Meet The Authors</li>
                     <li><a href="/books">Get Books</a></li>
                 </nav>

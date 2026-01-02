@@ -1,26 +1,18 @@
 -- Create a table
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    preferred_username VARCHAR(50) NOT NULL,
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert some data
-INSERT INTO users (username, email)
-VALUES
-    ('alex', 'alex@example.com'),
-    ('ana', 'ana@example.com'),
-    ('gigel', 'gigel@example.com');
-
--- Query the table
-SELECT * FROM users;
-
--- Update a record
-UPDATE users
-SET email = 'alex.new@example.com'
-WHERE username = 'alex';
-
--- Delete a record
-DELETE FROM users
-WHERE username = 'gigel';
+create table books (
+    id serial primary key,
+    title varchar(50) not null,
+    publish_year integer not null,
+    author varchar(50) not null,
+    genres text[],
+    cover varchar(50) not null
+);

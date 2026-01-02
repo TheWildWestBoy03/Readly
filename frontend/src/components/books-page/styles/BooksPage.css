@@ -59,10 +59,15 @@ span {
     border-radius: 16px;
     font-size: 20px;
     background-color: rgb(214, 52, 52);
-    transition: background-color .4s linear;
+    transition: background-color .1s linear;
     display: block;
     margin: 8px auto;
 }
+
+.add-to-cart-button:hover {
+    background-color: rgb(240, 115, 115);
+}
+
 
 @media screen and (max-width: 900px) {
     .books-card {

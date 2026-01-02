@@ -1,0 +1,56 @@
+*, ::before, ::after {
+    padding: 0;
+    margin: 0;
+}
+
+.dashboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: gray;
+    height: 100vh;
+    width: 100vw;
+}
+
+.welcome-message {
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.sidebar-actions {
+    background: rgb(40, 40, 40);
+    opacity: .7;
+    width: fit-content;
+    height: 70%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-top-right-radius: 24px;
+    color: white;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 48px 0;
+}
+
+.monitorization-container li, .crud-operations li {
+    padding: 8px 16px;
+    transition: background-color .2s linear;
+}
+
+.monitorization-container li:hover, .crud-operations li:hover {
+    background-color: gray;
+}
+
+.crud-operations {
+    margin-top: 48px;
+}
+.monitorization-container p, .crud-operations p {
+    font-size: 10px;
+    font-weight: lighter;
+    font-family: sans-serif;
+    text-align: right;
+    margin-top: 20px;
+    padding: 8px;
+}
