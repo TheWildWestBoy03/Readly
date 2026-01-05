@@ -1,7 +1,6 @@
 package com.example.shopping_cart_service.dao;
 
 import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.redis.core.RedisHash;
@@ -12,7 +11,7 @@ import java.util.List;
 
 @NoArgsConstructor
 @Data
-@RedisHash(value = "ShoppingCart", timeToLive = 3600)
+@RedisHash(value = "ShoppingCart", timeToLive = 60)
 public class ShoppingCart {
     @Id
     @Indexed

@@ -3,23 +3,31 @@ package com.example.shopping_cart_service.controllers;
 import com.example.shopping_cart_service.dao.Book;
 import com.example.shopping_cart_service.dao.ShoppingCart;
 import com.example.shopping_cart_service.dto.BookDto;
+import com.example.shopping_cart_service.repositories.StockRepository;
 import com.example.shopping_cart_service.services.ShoppingCartService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/shopping-cart")
 public class ShoppingCartController {
     private final ShoppingCartService shoppingCartService;
+    private final StockRepository stockRepository;
 
-    public ShoppingCartController(ShoppingCartService shoppingCartService) {
+    public ShoppingCartController(ShoppingCartService shoppingCartService,
+                                  StockRepository stockRepository) {
         this.shoppingCartService = shoppingCartService;
+        this.stockRepository = stockRepository;
     }
 
     @PostMapping("/save-book")
-    public ResponseEntity<Book> saveBook(@RequestBody BookDto bookDto) {
+    public ResponseEntity<?> saveBook(@RequestBody BookDto bookDto) {
         Book book = shoppingCartService.saveBook(bookDto);
+        if (book == null) {
+            return new ResponseEntity<>("Insuficiente carti in stoc", HttpStatus.OK);
+        }
         return new ResponseEntity<>(book, HttpStatus.OK);
     }
 
@@ -36,8 +44,20 @@ public class ShoppingCartController {
     }
 
     @PutMapping("/update/")
-    public ResponseEntity<ShoppingCart> putBook(@RequestBody BookDto bookDto) {
+    public ResponseEntity<?> putBook(@RequestBody BookDto bookDto) {
         ShoppingCart shoppingCart = shoppingCartService.updateBook(bookDto);
+
+        if (shoppingCart == null) {
+            return new ResponseEntity<>("Insuficiente carti in stoc", HttpStatus.OK);
+        }
         return new ResponseEntity<>(shoppingCart, HttpStatus.OK);
+    }
+
+    @PostMapping("/pay")
+    public ResponseEntity<String> payBooks(
+            JwtAuthenticationToken jwtAuthenticationToken,
+            @RequestBody BookDto bookDto) {
+        return new ResponseEntity<>(shoppingCartService.payService(bookDto,
+                jwtAuthenticationToken), HttpStatus.OK);
     }
 }
