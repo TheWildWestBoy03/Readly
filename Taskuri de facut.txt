@@ -1,0 +1,5 @@
+- implementare microserviciu de cautare rapida replicata cu Elastic Search  -  PENDING
+- implementare microserviciu tip api gateway
+- implementare microserviciu pentru notificari pe email(cu worker separat)
+- implementare microserviciu pentru reducerea latentei(reducere numar request-uri) - pending
+- implementare microserviciu pentru efectuarea platilor - TOCMAI LA FINAL VERE

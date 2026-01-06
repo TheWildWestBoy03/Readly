@@ -30,6 +30,10 @@ public class ShopCartExpiredEventListener {
         log.info("ASCULTAT PE SHOPPING CART STERS BRO -------------------------------- ");
 
         Object object =  event.getValue();
+        if (object == null) {
+            return;
+        }
+
         log.info(object.toString());
 
         if (object instanceof ShoppingCart expiredShoppingCart) {

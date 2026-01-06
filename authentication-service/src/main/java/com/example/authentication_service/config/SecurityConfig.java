@@ -24,21 +24,19 @@ import java.util.List;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    private final JwtAuthConverter jwtAuthConverter = null;
+    private final JwtAuthConverter jwtAuthConverter;
     private final ClientRegistrationRepository clientRegistrationRepository;
     private final CustomOidcUserService customOidcUserService;
 
     public SecurityConfig(ClientRegistrationRepository clientRegistrationRepository,
-                            CustomOidcUserService customOidcUserService) {
+                            CustomOidcUserService customOidcUserService, JwtAuthConverter jwtAuthConverter) {
         this.clientRegistrationRepository = clientRegistrationRepository;
         this.customOidcUserService = customOidcUserService;
+        this.jwtAuthConverter = jwtAuthConverter;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        OidcClientInitiatedLogoutSuccessHandler handler = new OidcClientInitiatedLogoutSuccessHandler(clientRegistrationRepository);
-        handler.setPostLogoutRedirectUri("{baseUrl}");
-
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(this.corsConfigurationSource()))
@@ -50,9 +48,8 @@ public class SecurityConfig {
                         .requestMatchers("/author").hasRole("client-author")
                         .requestMatchers("/admin").hasRole("client-admin")
                         .anyRequest().authenticated())
-                .oauth2Login(oauth2 -> oauth2.loginPage("/login").defaultSuccessUrl("/home", true)
-                        .userInfoEndpoint(userInfo -> userInfo.oidcUserService(this.customOidcUserService)))
-                .logout(logout -> logout.logoutSuccessHandler(handler));
+                .oauth2ResourceServer((oauth2) -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter)));
+
 
 
         return http.build();

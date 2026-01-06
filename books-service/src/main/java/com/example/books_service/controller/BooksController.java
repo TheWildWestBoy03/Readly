@@ -1,19 +1,20 @@
 package com.example.books_service.controller;
 
 import com.example.books_service.dao.Book;
+import com.example.books_service.dao.Stock;
+import com.example.books_service.dto.ShoppingCartBookDto;
+import com.example.books_service.repositories.StockRepository;
 import com.example.books_service.service.ExternalBooksCallService;
 import lombok.Lombok;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import com.example.books_service.repositories.BookRepository;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyEmitter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -22,10 +23,13 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/v1/books")
 public class BooksController {
     public BookRepository bookRepository;
+    public StockRepository stockRepository;
     public ExternalBooksCallService externalBooksCallService;
 
-    public BooksController(BookRepository bookRepository, ExternalBooksCallService externalBooksCallService) {
+    public BooksController(BookRepository bookRepository, ExternalBooksCallService externalBooksCallService,
+                            StockRepository stockRepository) {
         this.bookRepository = bookRepository;
+        this.stockRepository = stockRepository;
         this.externalBooksCallService = externalBooksCallService;
     }
 
@@ -38,7 +42,6 @@ public class BooksController {
     @GetMapping("/get-books")
     public ResponseEntity<List<Book>> getBooks() {
         List<Book> bookList = bookRepository.findAll().stream().limit(50).toList();
-        System.out.println(bookList);
         return new ResponseEntity<>(bookList, HttpStatus.OK);
     }
 
@@ -56,5 +59,39 @@ public class BooksController {
     @GetMapping("/get-not-secured")
     public String getRawToken(JwtAuthenticationToken auth) {
         return (auth != null) ? auth.getToken().getTokenValue() : "No token provided";
+    }
+
+    @GetMapping("/get-stocks")
+    @PreAuthorize("hasRole('client-admin')")
+    public ResponseEntity<List<Stock>> getStocks() {
+        Iterable<Stock> iterableStocks = this.stockRepository.findAll();
+        List<Stock> stocks = new ArrayList<>();
+
+        for (Stock stock : iterableStocks) {
+            stocks.add(stock);
+        }
+
+        return new ResponseEntity<>(stocks, HttpStatus.OK);
+    }
+
+    @GetMapping("/get-stocks/{id}")
+    @PreAuthorize("hasRole('client-admin')")
+    public ResponseEntity<Stock> getStock(@PathVariable Long id) {
+        Stock iterableStocks = this.stockRepository.findById(id).orElse(null);
+
+        return new ResponseEntity<>(iterableStocks, HttpStatus.OK);
+    }
+
+    @PutMapping("/update")
+    public ResponseEntity<String> updateStock(@RequestBody ShoppingCartBookDto book) {
+        Book correspondingBook = this.bookRepository.findById(book.getId()).orElse(null);
+
+        if (correspondingBook == null) {
+            return new ResponseEntity<>("No book with this id", HttpStatus.OK);
+        }
+
+        correspondingBook.setStock(correspondingBook.getStock() - book.getStock());
+        this.bookRepository.save(correspondingBook);
+        return new ResponseEntity<>("Book stock updated properly", HttpStatus.OK);
     }
 }

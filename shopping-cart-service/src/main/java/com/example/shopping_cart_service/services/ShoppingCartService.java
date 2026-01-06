@@ -25,15 +25,18 @@ public class ShoppingCartService {
     private final ShoppingCartRepository shoppingCartRepository;
     private final StockRepository stockRepository;
     private final RestClient restClient;
+    private final NotificationHandlingService notificationHandlingService;
 
     public ShoppingCartService(final ShoppingCartRepository shoppingCartRepository,
                                final StockRepository stockRepository,
                                RestClient restClient,
-                               RedissonConfig redissonConfig) {
+                               RedissonConfig redissonConfig,
+                               NotificationHandlingService notificationHandlingService) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.stockRepository = stockRepository;
         this.restClient = restClient;
         this.redissonConfig = redissonConfig;
+        this.notificationHandlingService = notificationHandlingService;
     }
 
     public ShoppingCart getShoppingCart(long id) {
@@ -101,15 +104,16 @@ public class ShoppingCartService {
                         book.getCover()
                 );
 
-                userShoppingCart.getBooks().add(newBook);
-                shoppingCartRepository.save(userShoppingCart);
+
                 Stock currentStock = stockRepository.findById(newBook.getId()).orElse(null);
-
                 assert currentStock != null;
-
                 if (currentStock.getStock() < newBook.getStock()) {
                     return null;
                 }
+
+                userShoppingCart.getBooks().add(newBook);
+                shoppingCartRepository.save(userShoppingCart);
+
                 currentStock.setStock(currentStock.getStock() - newBook.getStock());
                 stockRepository.save(currentStock);
 
@@ -225,11 +229,12 @@ public class ShoppingCartService {
     public String payService(BookDto book, JwtAuthenticationToken jwt) {
         String confirmMessage = updateBookStocks(book, jwt);
         ShoppingCart deletableShoppingCart = shoppingCartRepository.findById(book.getUserId()).orElse(null);
-
+        String paymentConfirmationMessage = "No Payment Confirmation";
         if (deletableShoppingCart != null) {
+            paymentConfirmationMessage = this.notificationHandlingService.sendNotification(deletableShoppingCart, jwt);
             shoppingCartRepository.delete(deletableShoppingCart);
         }
 
-        return confirmMessage;
+        return paymentConfirmationMessage + " " + confirmMessage;
     }
 }

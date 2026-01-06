@@ -1,12 +1,13 @@
 package com.example.books_service.service;
-import java.time.Duration;
 import java.util.List;
-import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 import com.example.books_service.dao.Book;
+import com.example.books_service.dao.Stock;
 import com.example.books_service.dto.AuthorDto;
 import com.example.books_service.dto.SubjectResponse;
 import com.example.books_service.dto.WorkDto;
+import com.example.books_service.repositories.StockRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -17,9 +18,10 @@ import com.example.books_service.repositories.BookRepository;
 public class ExternalBooksCallService {
     private final RestClient restClient;
     private final BookRepository booksRepository;
+    private final StockRepository stockRepository;
 
-    public void handleAddingExternalBooks() throws Exception {
-        final String booksUri = "https://openlibrary.org/subjects/fiction.json?limit=500";
+    public void handleAddingExternalBooks() {
+        final String booksUri = "https://openlibrary.org/subjects/fiction.json?limit=50";
 
         SubjectResponse response = restClient.get()
                 .uri(booksUri).retrieve().body(SubjectResponse.class);
@@ -37,11 +39,20 @@ public class ExternalBooksCallService {
             } else {
                 authorName = "No one knows";
             }
+
             String coverUrl = new String("https://covers.openlibrary.org/b/id/" + work.getCoverId() + "-M.jpg");
-            Book book = new Book(title, authorName, coverUrl, List.of("fiction"), work.getFirstPublicationYear());
+            Integer stock = 10;
+            Book book = new Book(title, authorName, coverUrl, "fiction", work.getFirstPublicationYear(),
+                                    stock, ThreadLocalRandom.current().nextDouble(10, 100));
 
             if (booksRepository.findByTitle(title).isEmpty()) {
-                booksRepository.save(book);
+                Book savedBook = booksRepository.save(book);
+
+                try {
+                    stockRepository.save(new Stock(savedBook.getId(), stock));
+                } catch (Exception e) {
+                    System.out.println("EXCEPTION HEREEEEEEEEEEEEEEEEEEEEEEEEEEEE " + e.getMessage());
+                }
             }
         }
     }

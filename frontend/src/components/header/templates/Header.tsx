@@ -12,7 +12,7 @@ export default function Header() {
         keycloak?.logout();
     }
 
-    function handleLogin() {
+    async function handleLogin() {
         console.log("LOGGING IN...");
         
         if (keycloak.authenticated === false) {

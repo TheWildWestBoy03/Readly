@@ -11,6 +11,7 @@ import com.example.reviews_service.service.ReviewsService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -48,6 +49,25 @@ public class ReviewsController {
         }
     }
 
+    @DeleteMapping("/reviews/delete/{id}")
+    public ResponseEntity<String> deleteReview(@PathVariable Long id) {
+        reviewsRepository.deleteById(id);
+        return ResponseEntity.ok().body("Review deleted successfully!");
+    }
+
+    @PreAuthorize("hasRole('client-admin')")
+    @DeleteMapping("/reviews/delete-admin/{id}")
+    public ResponseEntity<String> deleteReviewAdmin(@PathVariable Long id) {
+        reviewsRepository.deleteById(id);
+        return ResponseEntity.ok().body("Review deleted successfully by admin!");
+    }
+
+    @PreAuthorize("hasRole('client-admin')")
+    @DeleteMapping("/reviews/delete-admin")
+    public ResponseEntity<String> deleteReviewsAdmin() {
+        reviewsRepository.deleteAll();
+        return ResponseEntity.ok().body("All Reviews deleted successfully!");
+    }
     @GetMapping("/reviews")
     public ResponseEntity<List<Review>> getAllReviews() {
         List<Review> reviews = this.reviewsRepository.findAll();

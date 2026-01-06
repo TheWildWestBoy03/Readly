@@ -47,12 +47,27 @@ public class Book {
     @OneToMany
     private List<Review> reviews;
 
-    public Book(String title, String author, String cover, List<String> genres, Integer first_publish_year) {
+    @Column (
+            name = "stock",
+            updatable = true
+    )
+    private Integer stock;
+
+    @Column (
+            name = "price",
+            updatable = true
+    )
+    private Double price;
+
+    public Book(String title, String author, String cover, List<String> genres, Integer first_publish_year,
+                Integer stock, Double price) {
         this.title = title;
         this.author = author;
         this.cover = cover;
         this.genres = genres;
         this.first_publish_year = first_publish_year;
+        this.stock = stock;
+        this.price = price;
     }
 
     public Book() {

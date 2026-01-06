@@ -5,6 +5,10 @@ import axios from "axios";
 export default function AdminDashboard() {
     const {keycloak} = useKeycloak();
 
+    function displayToken() {
+        console.log(keycloak.token);
+    }
+
     async function addDumpBooks() {
         const config = {
             headers: { Authorization: `Bearer ${keycloak.token}` }
@@ -22,7 +26,7 @@ export default function AdminDashboard() {
                 <ul className="monitorization-container">
                     <li><a href="/admin/authors-monitorization">Monitor Authors</a></li>
                     <li><a href="/admin/metrics-monitorization">Monitor Performance</a></li>
-                    <li><a href="/admin/requests-monitorization">Monitor Loading</a></li>
+                    <li onClick={() => displayToken()}>Monitor Loading</li>
                     <p>Powered by Prometheus</p>
                 </ul>
                 <ul className="crud-operations">

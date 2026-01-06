@@ -6,6 +6,8 @@ import BooksPage from './components/books-page/templates/BooksPage';
 import WelcomePage from './components/welcome-page/templates/WelcomePage';
 import { ReactKeycloakProvider, useKeycloak } from '@react-keycloak/web';
 import keycloak from './components/Keycloak';
+import { useEffect } from 'react';
+import axios from 'axios';
 
 const initOptions = {
   onLoad: 'check-sso',
@@ -25,6 +27,7 @@ function App() {
             </Route>
           </Routes>      
         </BrowserRouter>
+        <SecuredContent />
       </ReactKeycloakProvider>
     </>
   )
@@ -34,11 +37,27 @@ const SecuredContent = () => {
   const { keycloak} = useKeycloak();
   const isLoggedIn = keycloak.authenticated;
 
-  if (isLoggedIn) {
-    return "Logged In";
-  } else {
-    return "N-AI CE VEDEA AICI";
-  }
+  useEffect(() => {
+    async function syncUserWithDb() {
+      try {
+        const usersave_url = "http://localhost:8081/api/v1/save-user";
+        console.log(keycloak.token);
+        const config = {
+            headers: { Authorization: `Bearer ${keycloak.token}` }
+        };
+
+        const result = await axios.get(usersave_url, config);
+        console.log(result.data);
+        console.log("User synchronized successfully");
+      } catch (err) {
+          console.error("Failed to sync user with backend", err);
+      }
+    }
+
+    syncUserWithDb();
+  }, [isLoggedIn])
+
+  return "";
 }
 
 export default App
