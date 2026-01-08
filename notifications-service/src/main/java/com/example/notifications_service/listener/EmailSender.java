@@ -21,7 +21,7 @@ import java.util.Properties;
 
 @Component
 public class EmailSender {
-    @Value("${google.api.email-from")
+    @Value("${google.api.email-from}")
     private String EMAIL_FROM;
 
     private String EMAIL_TO = "";
@@ -67,7 +67,10 @@ public class EmailSender {
         ImageIO.write(img, "png", imgFile);
 
         this.EMAIL_TO = paymentConfirmation.getEmail();
-
+        System.out.println(clientId);
+        System.out.println(clientSecret);
+        System.out.println(refreshToken);
+        System.out.println(EMAIL_FROM);
         Properties props = new Properties();
         props.setProperty("mail.transport.protocol", "smtp");
         props.setProperty("mail.smtp.host", "smtp.gmail.com");
@@ -83,7 +86,7 @@ public class EmailSender {
                 try {
                     return new PasswordAuthentication(EMAIL_FROM, refreshAccessToken(refreshToken));
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    return null;
                 }
             }
         });

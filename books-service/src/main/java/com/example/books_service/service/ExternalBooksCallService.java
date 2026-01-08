@@ -3,12 +3,15 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.example.books_service.dao.Book;
+import com.example.books_service.dao.elastic.BookIndex;
 import com.example.books_service.dao.Stock;
 import com.example.books_service.dto.AuthorDto;
 import com.example.books_service.dto.SubjectResponse;
 import com.example.books_service.dto.WorkDto;
 import com.example.books_service.repositories.StockRepository;
+import com.example.books_service.repositories.elastic.BookElasticRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import com.example.books_service.repositories.BookRepository;
@@ -19,10 +22,9 @@ public class ExternalBooksCallService {
     private final RestClient restClient;
     private final BookRepository booksRepository;
     private final StockRepository stockRepository;
+    private final BookElasticRepository elasticRepository;
 
-    public void handleAddingExternalBooks() {
-        final String booksUri = "https://openlibrary.org/subjects/fiction.json?limit=50";
-
+    public void addBooksFromGenericUri(String booksUri, String subject) {
         SubjectResponse response = restClient.get()
                 .uri(booksUri).retrieve().body(SubjectResponse.class);
         System.out.println(response);
@@ -42,8 +44,8 @@ public class ExternalBooksCallService {
 
             String coverUrl = new String("https://covers.openlibrary.org/b/id/" + work.getCoverId() + "-M.jpg");
             Integer stock = 10;
-            Book book = new Book(title, authorName, coverUrl, "fiction", work.getFirstPublicationYear(),
-                                    stock, ThreadLocalRandom.current().nextDouble(10, 100));
+            Book book = new Book(title, authorName, coverUrl, subject, work.getFirstPublicationYear(),
+                    stock, ThreadLocalRandom.current().nextDouble(10, 100));
 
             if (booksRepository.findByTitle(title).isEmpty()) {
                 Book savedBook = booksRepository.save(book);
@@ -53,7 +55,30 @@ public class ExternalBooksCallService {
                 } catch (Exception e) {
                     System.out.println("EXCEPTION HEREEEEEEEEEEEEEEEEEEEEEEEEEEEE " + e.getMessage());
                 }
+
+                try {
+                    BookIndex bookIndex = BookIndex.builder()
+                            .id(savedBook.getId().toString())
+                            .title(savedBook.getTitle())
+                            .author(savedBook.getAuthor())
+                            .cover(savedBook.getCover())
+                            .genre(savedBook.getGenre())
+                            .firstPublishYear(savedBook.getFirst_publish_year())
+                            .price(savedBook.getPrice())
+                            .build();
+
+                    elasticRepository.save(bookIndex);
+                    System.out.println("Successfully indexed book in Elastic: " + title);
+                } catch (Exception e) {
+                    System.err.println("Elasticsearch Indexing Error: " + e.getMessage());
+                }
             }
         }
+    }
+
+    public void handleAddingExternalBooks(String genre, Integer offset) {
+        final String booksUri = "https://openlibrary.org/subjects/"+ genre + ".json?limit=1000" + "&offset=" + String.valueOf(offset);
+
+        addBooksFromGenericUri(booksUri, genre);
     }
 }

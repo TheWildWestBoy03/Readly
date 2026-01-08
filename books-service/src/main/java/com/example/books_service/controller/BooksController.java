@@ -1,9 +1,11 @@
 package com.example.books_service.controller;
 
 import com.example.books_service.dao.Book;
+import com.example.books_service.dao.elastic.BookIndex;
 import com.example.books_service.dao.Stock;
 import com.example.books_service.dto.ShoppingCartBookDto;
 import com.example.books_service.repositories.StockRepository;
+import com.example.books_service.repositories.elastic.BookElasticRepository;
 import com.example.books_service.service.ExternalBooksCallService;
 import lombok.Lombok;
 import org.springframework.http.HttpStatus;
@@ -25,12 +27,14 @@ public class BooksController {
     public BookRepository bookRepository;
     public StockRepository stockRepository;
     public ExternalBooksCallService externalBooksCallService;
+    public BookElasticRepository bookElasticRepository;
 
     public BooksController(BookRepository bookRepository, ExternalBooksCallService externalBooksCallService,
-                            StockRepository stockRepository) {
+                            StockRepository stockRepository, BookElasticRepository bookElasticRepository) {
         this.bookRepository = bookRepository;
         this.stockRepository = stockRepository;
         this.externalBooksCallService = externalBooksCallService;
+        this.bookElasticRepository = bookElasticRepository;
     }
 
     @GetMapping("/get-best-books")
@@ -47,9 +51,9 @@ public class BooksController {
 
     @PostMapping("/add-books")
     @PreAuthorize("hasRole('client-admin')")
-    public ResponseEntity<String> addBooks() {
+    public ResponseEntity<String> addBooks(@RequestParam String genre, @RequestParam Integer offset) {
         try {
-            this.externalBooksCallService.handleAddingExternalBooks();
+            this.externalBooksCallService.handleAddingExternalBooks(genre, offset);
             return new ResponseEntity<>("Books added ok", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -93,5 +97,25 @@ public class BooksController {
         correspondingBook.setStock(correspondingBook.getStock() - book.getStock());
         this.bookRepository.save(correspondingBook);
         return new ResponseEntity<>("Book stock updated properly", HttpStatus.OK);
+    }
+
+    @GetMapping("/get-book/{name}")
+    public ResponseEntity<BookIndex> getBookById(@PathVariable String name) {
+        List<BookIndex> books = this.bookElasticRepository.findByTitle(name);
+
+        if (books.isEmpty()) {
+            return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(books.get(0), HttpStatus.OK);
+    }
+
+    @GetMapping("/get-book-db/{name}")
+    public ResponseEntity<Book> getBookFromDb(@PathVariable String name) {
+        List<Book> books = this.bookRepository.findByTitle(name);
+
+        if (books.isEmpty()) {
+            return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(books.get(0), HttpStatus.OK);
     }
 }

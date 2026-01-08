@@ -10,11 +10,11 @@ CREATE TABLE users (
 
 create table books (
     id serial primary key,
-    title varchar(50) not null,
-    publish_year integer not null,
-    author varchar(50) not null,
-    genre varchar(50),
-    cover varchar(50) not null,
+    title text not null,
+    publish_year integer,
+    author text not null,
+    genre text,
+    cover text not null,
     stock integer not null,
     price numeric not null
 );
