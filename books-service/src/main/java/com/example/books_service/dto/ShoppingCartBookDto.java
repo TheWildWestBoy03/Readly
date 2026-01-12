@@ -7,7 +7,8 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ShoppingCartBookDto {private Long id;
+public class ShoppingCartBookDto {
+    private Long id;
     private String title;
     private String author;
     private String cover;

@@ -8,6 +8,7 @@ import { ReactKeycloakProvider, useKeycloak } from '@react-keycloak/web';
 import keycloak from './components/Keycloak';
 import { useEffect } from 'react';
 import axios from 'axios';
+import BookPage from './components/book-page/templates/BookPage';
 
 const initOptions = {
   onLoad: 'check-sso',
@@ -23,6 +24,7 @@ function App() {
             <Route element={<Header />}>
               <Route index path='/' element={<WelcomePage />} />
               <Route path='/dashboard' element={<ProfilePage />} />
+              <Route path='/book/:bookName' element={<BookPage />} />
               <Route path='/books' element={<BooksPage />} />  
             </Route>
           </Routes>      

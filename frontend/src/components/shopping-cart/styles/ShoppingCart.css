@@ -1,0 +1,41 @@
+.shopping-cart-bubble-speech {
+    transition: opacity .4s linear;
+    opacity: 1;
+    width: 20vw;
+    height: fit-content;
+    padding: 8px;
+    border-radius: 4px;
+    position: absolute;
+    top: 15vh;
+    right: 10vw;
+    background-color: gray;
+    border: 4px solid black;
+    z-index: 2;
+}
+
+.shopping-cart-bubble-speech-item {
+    height: fit-content;
+    border: 1px solid gray;
+    padding: 12px;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: start;
+}
+
+.shopping-cart-bubble-speech-item input {
+    width: 80px;
+    height: 30px;
+    border-radius: 16px;
+    padding: 4px;
+}
+
+.shopping-cart-bubble-speech-item-picture {
+    height: 100px;
+    width: 50px;
+}
+
+.shopping-cart-bubble-pricing p {
+    margin-top: 50px;
+}

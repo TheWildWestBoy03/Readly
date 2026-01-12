@@ -1,9 +1,14 @@
 package com.example.reviews_service.dao;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.RequiredArgsConstructor;
+import lombok.ToString;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -51,8 +56,8 @@ public class User {
     )
     private String preferredUsername;
 
-    @OneToMany
-    private List<Review> reviewsList;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
+    private List<Review> reviewsList = new ArrayList<>();
     
     public User(String keycloakId, String username, String email, String preferredUsername) {
         this.keycloakId = keycloakId;

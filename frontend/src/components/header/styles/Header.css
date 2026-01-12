@@ -13,9 +13,11 @@ header {
     width: 100%;
     padding: 32px;
     display: flex;
+    z-index: 1;
     align-items: center;
     position: fixed;
     justify-content: space-between;
+    top: 0;
 }
 
 .navigation-container {

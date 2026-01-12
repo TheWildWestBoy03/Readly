@@ -1,0 +1,271 @@
+.book-page-container {
+    width: 100%;
+    height: 75vh;
+    background-color: rgb(33, 33, 33);
+}
+
+.book-details-container {
+    width: 75%;
+    margin: 16px auto;
+    padding-top: 160px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    height: 60vh;
+}
+
+.book-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.book-details-container img {
+    height: 60vh;
+    width: auto;
+}
+
+.book-information-container {
+    color: white;
+    margin-bottom: 80px;
+}
+
+.btn-container-book button {
+    width: 20vw;
+    height: fit-content;
+    padding: 16px;
+    border: 4px solid black;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 20px;
+    background-color: rgb(37, 37, 37);
+    color: white;
+}
+
+.book-details-container button:hover {
+}
+
+.book-title {
+    word-spacing: 20px;
+    font-size: 40px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.book-price {
+    text-align: center;
+    font-weight: bold;
+}
+
+.book-author {
+    text-align: right;
+}
+
+@media screen and (max-width: 800px) {
+    .book-details-container {
+        flex-direction: column;
+    }
+}
+
+.reviews-page {
+    padding: 64px;
+    padding-top: 180px;
+    color: black;
+}
+
+.reviews-page a {
+    color: black;
+}
+
+.reviews-page h1 {
+    display: flex;
+    align-items: center;
+}
+
+.reviews-page a:hover, .reviews-page h1:hover {
+    color: gray;
+    cursor: pointer;
+}
+
+.review-attention {
+    width: 100%;
+    height: 20vh;
+}
+
+.review-attention p {
+    letter-spacing: 5px;
+    font-size: 25px;
+    font-weight: 600;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    margin: 32px;
+}
+
+.review-attention button {
+    background: rgb(102, 102, 102);
+    color: white;
+    font-weight: 600;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    display: block;
+    margin: 16px auto;
+    border-radius: 16px;
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+}
+
+.user-review-container {
+    position: fixed;
+    height: 100vh;
+    width: 30vw;
+    right: -30vw;
+    transition: right .1s linear;
+    top: 0;
+    z-index: 1;
+    background-color: gray;
+}
+
+.review-container-upper-buttons {
+    padding: 16px;
+    background-color: white;
+}
+
+.review-book-information {
+    background-color: black;
+    height: fit-content;
+    padding: 16px;
+    display: flex;
+    gap: 20px;
+}
+
+.exit-review-state {
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 0;
+    border-radius: 100%;
+    border: 1px solid white;
+}
+
+.review-book-information-cover {
+    height: 80px;
+    width: 40px;
+    border-radius: 8px;
+}
+
+.review-book-information-super p {
+    color: white;
+}
+
+.review-book-title {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 24px;
+}
+
+.review-book-meta {
+    font-size: 16px;
+    display: flex;
+    justify-content: start;
+    gap: 10px;
+}
+
+.review-book-user-review {
+    font-size: 24px;
+    font-weight: 900;
+    margin-top: 12px;
+}
+
+.review-title {
+    width: 100%;
+    display: block;
+    margin: 8px auto;
+    border-radius: 8px;
+    border: 0;
+    padding: 8px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 16px;
+}
+
+.review-body {
+    width: 100%;
+    resize: horizontal;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 16px;
+}
+
+.review-form {
+    padding: 8px;
+}
+
+.review-form > button {
+    background-color: black;
+    color: white;
+    font-weight: 900;
+    padding: 16px;
+    display: block;
+    margin: 16px auto;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    line-height: 2px;
+}
+
+.resulted {
+    padding: 32px;
+    display: flex;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.review-container-1 {
+    height: 30vh;
+    width: 30vw;
+    padding: 16px;
+    font-size: 16px;
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 700;
+    background-color: rgb(75, 75, 75);
+    position: relative;
+    border-radius: 24px;
+}
+
+.rating-circle {
+    border-radius: 100%;
+    height: 70px;
+    width: 70px;
+    background-color: gray;
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reviews-list-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 50px;
+    row-gap: 100px;
+}
+
+.by-who-container {
+    position: absolute;
+    height: fit-content;
+    background-color: rgb(75, 75, 75);
+    left: 0;
+    bottom: -38%;
+    padding: 32px;
+    border-radius: 24px;
+    width: 30vw;
+}

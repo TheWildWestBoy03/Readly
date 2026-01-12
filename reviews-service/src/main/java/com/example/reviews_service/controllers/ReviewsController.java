@@ -3,6 +3,7 @@ package com.example.reviews_service.controllers;
 import com.example.reviews_service.dao.Book;
 import com.example.reviews_service.dao.Review;
 import com.example.reviews_service.dao.User;
+import com.example.reviews_service.dto.OutputReviewDto;
 import com.example.reviews_service.dto.ReviewsDto;
 import com.example.reviews_service.repositories.BookRepository;
 import com.example.reviews_service.repositories.ReviewsRepository;
@@ -14,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -22,15 +24,20 @@ public class ReviewsController {
     private final ReviewsService reviewsService;
     private final ReviewsRepository reviewsRepository;
 
-    public ReviewsController(ReviewsService reviewsService, ReviewsRepository reviewsRepository) {
+    public ReviewsController(ReviewsService reviewsService, ReviewsRepository reviewsRepository,
+                             UserRepository userRepository, BookRepository bookRepository) {
         this.reviewsService = reviewsService;
         this.reviewsRepository = reviewsRepository;
     }
 
     @GetMapping("/reviews/books/{bookId}")
-    public ResponseEntity<List<Review>> getReviewsByBook(@PathVariable Long bookId) {
+    public ResponseEntity<List<OutputReviewDto>> getReviewsByBook(@PathVariable Long bookId) {
         List<Review> reviews = this.reviewsRepository.findByBookId(bookId);
-        return new ResponseEntity<>(reviews, HttpStatus.OK);
+
+        List<OutputReviewDto> finalReviews;
+        finalReviews = reviews.stream().map((review) -> new OutputReviewDto(review.getUser().getUsername(), review.getTitle(), review.getBody(), review.getRating())).toList();
+
+        return new ResponseEntity<>(finalReviews, HttpStatus.OK);
     }
 
     @GetMapping("/reviews/users/{userId}")
@@ -43,7 +50,7 @@ public class ReviewsController {
     public ResponseEntity<?> addReview(@RequestBody ReviewsDto review) {
         try {
             Review savedReview = reviewsService.saveReview(review);
-            return new ResponseEntity<>(savedReview, HttpStatus.CREATED);
+            return new ResponseEntity<>("ok", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
@@ -68,9 +75,14 @@ public class ReviewsController {
         reviewsRepository.deleteAll();
         return ResponseEntity.ok().body("All Reviews deleted successfully!");
     }
+
     @GetMapping("/reviews")
-    public ResponseEntity<List<Review>> getAllReviews() {
+    public ResponseEntity<List<OutputReviewDto>> getAllReviews() {
         List<Review> reviews = this.reviewsRepository.findAll();
-        return new ResponseEntity<>(reviews, HttpStatus.OK);
+
+        List<OutputReviewDto> finalReviews;
+        finalReviews = reviews.stream().map((review) -> new OutputReviewDto(review.getUser().getUsername(), review.getTitle(), review.getBody(), review.getRating())).toList();
+
+        return new ResponseEntity<>(finalReviews, HttpStatus.OK);
     }
 }

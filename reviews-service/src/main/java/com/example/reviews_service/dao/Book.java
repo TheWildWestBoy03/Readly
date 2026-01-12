@@ -1,8 +1,13 @@
 package com.example.reviews_service.dao;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -44,8 +49,8 @@ public class Book {
     )
     private Integer first_publish_year;
 
-    @OneToMany
-    private List<Review> reviews;
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
+    private List<Review> reviews = new ArrayList<>();
 
     @Column (
             name = "stock",

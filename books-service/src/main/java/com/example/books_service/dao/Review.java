@@ -1,9 +1,7 @@
 package com.example.books_service.dao;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -14,8 +12,8 @@ public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column (
-        name = "id",
-        updatable = false
+            name = "id",
+            updatable = false
     )
     private Long id;
 
@@ -24,7 +22,7 @@ public class Review {
 
     @Column(name = "body", updatable = false)
     private String body;
-    
+
     @Column(name = "rating", updatable = false)
     private int rating;
 

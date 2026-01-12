@@ -26,7 +26,12 @@ public class ReviewsService {
         Book book = this.bookRepository.findById(reviewsDto.bookId).orElseThrow(RuntimeException::new);
         User user = this.userRepository.findById(reviewsDto.userId).orElseThrow(RuntimeException::new);
 
-        return this.reviewsRepository.save
-                (new Review(reviewsDto.title, reviewsDto.body, reviewsDto.rating, user, book));
+        Review newReview = new Review(reviewsDto.title, reviewsDto.body, reviewsDto.rating, user, book);
+        book.getReviews().add(newReview);
+        user.getReviewsList().add(newReview);
+
+        Review finalReview = this.reviewsRepository.save(newReview);
+
+        return finalReview;
     }
 }

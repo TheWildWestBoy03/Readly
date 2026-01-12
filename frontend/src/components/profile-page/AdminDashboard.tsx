@@ -30,7 +30,7 @@ export default function AdminDashboard() {
                     <p>Powered by Prometheus</p>
                 </ul>
                 <ul className="crud-operations">
-                    <li><a href="/admin/delete-users">Delete Users</a></li>
+                    <li><a href="/admin/demote-authors">Demote Authors</a></li>
                     <li><a href="/admin/delete-headquarters">Delete Headquarters</a></li>
                     <li><a href="/admin/add-new-headquarter">Add Headquarter</a></li>
                     <li onClick={() => addDumpBooks()}>Add Books</li>

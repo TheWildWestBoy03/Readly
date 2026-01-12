@@ -7,19 +7,15 @@ import com.example.books_service.dto.ShoppingCartBookDto;
 import com.example.books_service.repositories.StockRepository;
 import com.example.books_service.repositories.elastic.BookElasticRepository;
 import com.example.books_service.service.ExternalBooksCallService;
-import lombok.Lombok;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 import com.example.books_service.repositories.BookRepository;
-import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyEmitter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/books")
@@ -117,5 +113,15 @@ public class BooksController {
             return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
         }
         return new ResponseEntity<>(books.get(0), HttpStatus.OK);
+    }
+
+    @PostMapping("/restock")
+    public ResponseEntity<String> restockBooks(@RequestParam Long bookId, @RequestBody Integer stock) {
+        return new ResponseEntity<>(this.externalBooksCallService.updateStocks(bookId, stock),  HttpStatus.OK);
+    }
+
+    @PostMapping("/restock-all")
+    public ResponseEntity<String> restockBook(@RequestBody Integer stock) {
+        return new ResponseEntity<>(this.externalBooksCallService.updateAllStocks(stock), HttpStatus.OK);
     }
 }

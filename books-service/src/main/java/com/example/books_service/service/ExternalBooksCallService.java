@@ -1,4 +1,5 @@
 package com.example.books_service.service;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -80,5 +81,33 @@ public class ExternalBooksCallService {
         final String booksUri = "https://openlibrary.org/subjects/"+ genre + ".json?limit=1000" + "&offset=" + String.valueOf(offset);
 
         addBooksFromGenericUri(booksUri, genre);
+    }
+
+    public String updateStocks(Long bookId, Integer stock) {
+        Book updatableBook = this.booksRepository.findById(bookId).orElse(null);
+
+        if (updatableBook != null) {
+            updatableBook.setStock(stock);
+            this.booksRepository.save(updatableBook);
+
+            return "Book stock updated";
+        }
+
+        return "No book found";
+    }
+
+    public String updateAllStocks(Integer stock) {
+        List<Book> books = this.booksRepository.findAll();
+
+        List<Stock> stocks = new ArrayList<>();
+        for (Book book : books) {
+            book.setStock(stock);
+            stocks.add(new Stock(book.getId(), stock));
+        }
+
+        this.booksRepository.saveAll(books);
+        this.stockRepository.saveAll(stocks);
+
+        return "All updated";
     }
 }

@@ -1,13 +1,17 @@
 import { Outlet } from "react-router-dom";
 import "../styles/Header.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSearch,  } from '@fortawesome/free-solid-svg-icons';
+import { faSearch, faShoppingCart,  } from '@fortawesome/free-solid-svg-icons';
 import { useKeycloak } from "@react-keycloak/web";
 import axios from 'axios';
+import ShoppingCartBubbleSpeech from "../../shopping-cart/templates/ShoppingCartBubbleSpeech";
+import { useEffect, useState } from "react";
 
 export default function Header() {
     const {keycloak} = useKeycloak();
-    
+    const [ shoppingCartItems, setShoppingCartItems ] = useState([]);
+    const [clicked, setClicked] = useState(false);
+
     function handleLogout() {
         keycloak?.logout();
     }
@@ -20,6 +24,19 @@ export default function Header() {
         }
 
         console.log(keycloak.token);
+    }
+
+    async function displayShoppingCart() {
+        const userId = 1;
+        const url = "http://localhost:8084/api/v1/shopping-cart/get/" + userId;
+
+        const result = await axios.get(url, { headers: { Authorization: `Bearer ${keycloak.token}`}});
+        const data = result.data;
+        
+        setShoppingCartItems(data);
+        setClicked(!clicked);
+
+        console.log(data);
     }
     
     return (
@@ -36,10 +53,11 @@ export default function Header() {
                     {keycloak.authenticated === true && <li><a href="/dashboard">{keycloak.tokenParsed?.preferred_username}</a></li>}
                     {keycloak.authenticated === false && <li onClick={() => handleLogin()}>Login</li>}
                     {keycloak.authenticated === true && <li onClick={() => handleLogout()}>Logout</li>}
-                    <li>Meet The Authors</li>
-                    <li><a href="/books">Get Books</a></li>
+                    {keycloak.authenticated === true && <li onClick={() => displayShoppingCart()}><FontAwesomeIcon icon={faShoppingCart}></FontAwesomeIcon></li> }
+                    <li><a href="/books">Book Shop</a></li>
                 </nav>
             </header>
+            {shoppingCartItems !== undefined && clicked === true && <ShoppingCartBubbleSpeech items={shoppingCartItems}></ShoppingCartBubbleSpeech>}
             <Outlet></Outlet>
         </>
     );

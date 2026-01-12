@@ -7,6 +7,7 @@ import com.example.shopping_cart_service.repositories.StockRepository;
 import com.example.shopping_cart_service.services.ShoppingCartService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
