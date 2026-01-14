@@ -3,9 +3,11 @@ package com.example.books_service.controller;
 import com.example.books_service.dao.Book;
 import com.example.books_service.dao.elastic.BookIndex;
 import com.example.books_service.dao.Stock;
+import com.example.books_service.dto.BookDto;
 import com.example.books_service.dto.ShoppingCartBookDto;
 import com.example.books_service.repositories.StockRepository;
 import com.example.books_service.repositories.elastic.BookElasticRepository;
+import com.example.books_service.service.BooksService;
 import com.example.books_service.service.ExternalBooksCallService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,17 +22,31 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/books")
 public class BooksController {
-    public BookRepository bookRepository;
-    public StockRepository stockRepository;
-    public ExternalBooksCallService externalBooksCallService;
-    public BookElasticRepository bookElasticRepository;
+    private final BooksService booksService;
+    public final BookRepository bookRepository;
+    public final StockRepository stockRepository;
+    public final ExternalBooksCallService externalBooksCallService;
+    public final BookElasticRepository bookElasticRepository;
 
     public BooksController(BookRepository bookRepository, ExternalBooksCallService externalBooksCallService,
-                            StockRepository stockRepository, BookElasticRepository bookElasticRepository) {
+                           StockRepository stockRepository, BookElasticRepository bookElasticRepository, BooksService booksService) {
         this.bookRepository = bookRepository;
         this.stockRepository = stockRepository;
         this.externalBooksCallService = externalBooksCallService;
         this.bookElasticRepository = bookElasticRepository;
+        this.booksService = booksService;
+    }
+
+    @PreAuthorize("hasRole('client-author')")
+    @PostMapping("/add-new-book")
+    public ResponseEntity<String> addNewBook(@RequestBody BookDto book) {
+        return new ResponseEntity<>(booksService.addBook(book), HttpStatus.OK);
+    }
+
+    @PreAuthorize("hasRole('client-author')")
+    @GetMapping("/get-author-books")
+    public ResponseEntity<List<Book>> books(JwtAuthenticationToken jwt) {
+        return new ResponseEntity<>(booksService.getAuthorBooks(jwt.getToken().getClaimAsString("name")), HttpStatus.OK);
     }
 
     @GetMapping("/get-best-books")

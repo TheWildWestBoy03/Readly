@@ -9,6 +9,7 @@ import keycloak from './components/Keycloak';
 import { useEffect } from 'react';
 import axios from 'axios';
 import BookPage from './components/book-page/templates/BookPage';
+import AddBookPage from './components/add-book-page/templates/AddBookPage';
 
 const initOptions = {
   onLoad: 'check-sso',
@@ -25,7 +26,8 @@ function App() {
               <Route index path='/' element={<WelcomePage />} />
               <Route path='/dashboard' element={<ProfilePage />} />
               <Route path='/book/:bookName' element={<BookPage />} />
-              <Route path='/books' element={<BooksPage />} />  
+              <Route path='/books' element={<BooksPage />} />
+              <Route path='/add-new-book' element={<AddBookPage />} />
             </Route>
           </Routes>      
         </BrowserRouter>

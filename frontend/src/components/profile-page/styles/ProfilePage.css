@@ -54,3 +54,57 @@
     margin-top: 20px;
     padding: 8px;
 }
+
+.your-books-carousel {
+    position: absolute;
+    width: 60vw;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top-left-radius: 25%;
+    border-top-right-radius: 25%;
+    background-color: rgb(212, 209, 209);
+    height: 30vh;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    width: 3vw;
+    height: 7vh;
+    background-color: transparent;
+    border: 1px solid black;
+    border-radius: 4px;
+    position: absolute;
+    bottom: 50%;
+    transform: translateY(50%);
+}
+
+.left {
+    left: -24px;
+}
+
+.right {
+    right: -24px;
+}
+
+.your-books-carousel > ul {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    gap: 25px;
+    padding: 32px;
+    align-items: center;
+    flex-wrap: nowrap;
+    list-style-type: none;
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    columns: 1;
+}
+
+#carousel > li > img {
+    height: 20vh;
+    width: auto;
+}
