@@ -17,9 +17,25 @@ public class RabbitMQConfig {
     @Value("${rabbitmq.queue.name}")
     private String queueName;
 
+    @Value("${rabbitmq.borrow-queue.name}")
+    private String borrowQueueName;
+
+    @Value("${rabbitmq.expiration-queue.name}")
+    private String expirationQueueName;
+
     @Bean
     public Queue queue() {
         return new Queue(queueName, true);
+    }
+
+    @Bean
+    public Queue borrowQueue() {
+        return new Queue(borrowQueueName, true);
+    }
+
+    @Bean
+    public Queue expirationQueue() {
+        return new Queue(expirationQueueName, true);
     }
 
     @Bean
@@ -34,6 +50,7 @@ public class RabbitMQConfig {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
         factory.setMessageConverter(messageConverter);
+        factory.setDefaultRequeueRejected(false);
         return factory;
     }
 }

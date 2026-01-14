@@ -53,6 +53,28 @@ export default function BookPage() {
         setUserLeavingReview(data);
     }
 
+    async function handleBorrowBagAdding() {
+        const url = "http://localhost:8084/api/v1/borrow/save-book";
+        const serializedObject = {
+            userId: 1,
+            author: book?.author,
+            title: book?.title,
+            cover: book?.cover,
+            price: book?.price,
+            stock: 1,
+            id: book?.id
+        };
+
+        const result = await axios.post(url, serializedObject, { headers: { Authorization: `Bearer ${keycloak.token}`}})
+        console.log(result);
+
+        if (result.status === 200) {
+            console.log("Item adaugat cu succes in lista cu carti imprumutate");
+        }
+
+        window.location.reload();
+    }
+
     return (
         <div className='book-page-container'>
             <div className='book-details-container'>
@@ -66,7 +88,7 @@ export default function BookPage() {
                     </div>
                     <div className='btn-container-book'>
                         <button>Add to Cart</button>
-                        <button>Proceed to Borrow</button>
+                        <button onClick={() => handleBorrowBagAdding()}>Proceed to Borrow</button>
                     </div>
                 </div>
             </div>

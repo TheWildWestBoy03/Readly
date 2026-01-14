@@ -1,16 +1,19 @@
 import { Outlet } from "react-router-dom";
 import "../styles/Header.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSearch, faShoppingCart,  } from '@fortawesome/free-solid-svg-icons';
+import { faSearch, faShoppingBag, faShoppingCart,  } from '@fortawesome/free-solid-svg-icons';
 import { useKeycloak } from "@react-keycloak/web";
 import axios from 'axios';
 import ShoppingCartBubbleSpeech from "../../shopping-cart/templates/ShoppingCartBubbleSpeech";
 import { useEffect, useState } from "react";
+import BorrowBagBubbleSpeech from "../../borrowing-bag/templates/BorrowBagBubbleSpeech";
 
 export default function Header() {
     const {keycloak} = useKeycloak();
     const [ shoppingCartItems, setShoppingCartItems ] = useState([]);
     const [clicked, setClicked] = useState(false);
+    const [borrowClicked, setBorrowClicked] = useState(false);
+    const [borrowingItems, setBorrowingItems] = useState([]);
 
     function handleLogout() {
         keycloak?.logout();
@@ -38,6 +41,17 @@ export default function Header() {
 
         console.log(data);
     }
+
+    async function displayBorrowingBag() {
+        const userId = 1;
+        const url = "http://localhost:8084/api/v1/borrow/get-borrowings";
+        const result = await axios.get(url, { headers: {Authorization: `Bearer ${keycloak.token}`}, params: { userId }});
+        const data = result.data;
+
+        console.log(data);
+        setBorrowingItems(data);
+        setBorrowClicked(!borrowClicked);
+    }
     
     return (
         <>
@@ -54,10 +68,13 @@ export default function Header() {
                     {keycloak.authenticated === false && <li onClick={() => handleLogin()}>Login</li>}
                     {keycloak.authenticated === true && <li onClick={() => handleLogout()}>Logout</li>}
                     {keycloak.authenticated === true && <li onClick={() => displayShoppingCart()}><FontAwesomeIcon icon={faShoppingCart}></FontAwesomeIcon></li> }
+                    {keycloak.authenticated === true && <li onClick={() => displayBorrowingBag()}><FontAwesomeIcon icon={faShoppingBag}></FontAwesomeIcon></li> }
                     <li><a href="/books">Book Shop</a></li>
                 </nav>
             </header>
             {shoppingCartItems !== undefined && clicked === true && <ShoppingCartBubbleSpeech items={shoppingCartItems}></ShoppingCartBubbleSpeech>}
+            {borrowingItems !== undefined && borrowClicked === true && <BorrowBagBubbleSpeech items={borrowingItems}></BorrowBagBubbleSpeech>}
+            
             <Outlet></Outlet>
         </>
     );

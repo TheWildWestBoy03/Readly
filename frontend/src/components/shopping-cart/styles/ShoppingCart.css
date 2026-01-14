@@ -5,7 +5,7 @@
     height: fit-content;
     padding: 8px;
     border-radius: 4px;
-    position: absolute;
+    position: fixed;
     top: 15vh;
     right: 10vw;
     background-color: gray;
