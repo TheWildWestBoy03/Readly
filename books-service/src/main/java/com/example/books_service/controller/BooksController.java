@@ -18,6 +18,7 @@ import com.example.books_service.repositories.BookRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/books")
@@ -70,6 +71,26 @@ public class BooksController {
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    @PreAuthorize("hasRole('client-admin')")
+    @PostMapping("/sync-elastic-with-main")
+    public ResponseEntity<String> syncElasticWithMain() {
+        List<Book> bookList = bookRepository.findAll();
+        bookElasticRepository.deleteAll();
+        List<BookIndex> indexes = bookList.stream().map((savedBook) -> BookIndex.builder()
+                .id(savedBook.getId().toString())
+                .title(savedBook.getTitle())
+                .author(savedBook.getAuthor())
+                .cover(savedBook.getCover())
+                .genre(savedBook.getGenre())
+                .firstPublishYear(savedBook.getFirst_publish_year())
+                .price(savedBook.getPrice())
+                .build()).toList();
+
+        bookElasticRepository.saveAll(indexes);
+
+        return new ResponseEntity<>("Books added ok", HttpStatus.OK);
     }
 
     @GetMapping("/get-not-secured")

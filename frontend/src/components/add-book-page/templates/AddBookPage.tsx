@@ -38,7 +38,7 @@ export default function AddBookPage() {
         <div className="add-book-page-container">
             { keycloak.hasRealmRole('author') && 
                 <form className="add-new-book" onSubmit={(e) => handleSubmit(e)}>
-                    <h1 style={{textAlign: 'center', marginTop: '8px', marginBottom: '20px', color: "white"}}>Book Gateway</h1>
+                    <h1 id="add_book_id" style={{textAlign: 'center', marginTop: '8px', marginBottom: '20px', color: "white"}}>Book Gateway</h1>
                     <div className="main-input-info">
                         <input type="text" placeholder="Book Title" required value={title} onChange={(e) => setTitle(e.target.value)}/>
                         <input type="text" placeholder="Book Author" required value={author} onChange={(e) => setAuthor(e.target.value)}/>

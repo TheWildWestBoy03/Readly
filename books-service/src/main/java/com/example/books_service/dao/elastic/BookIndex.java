@@ -14,7 +14,7 @@ public class BookIndex {
     private String id;
 
     @MultiField (
-            mainField = @Field(type = FieldType.Text, analyzer = "standard"),
+            mainField = @Field(type = FieldType.Text),
             otherFields = {
                     @InnerField(suffix = "keyword", type = FieldType.Keyword)
             }
@@ -22,7 +22,7 @@ public class BookIndex {
     private String title;
 
     @MultiField(
-            mainField = @Field(type = FieldType.Text, analyzer = "standard"),
+            mainField = @Field(type = FieldType.Text),
             otherFields = {
                     @InnerField(suffix = "keyword", type = FieldType.Keyword)
             }

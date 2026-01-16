@@ -16,7 +16,7 @@ export default function ReviewContainer(props: any) {
         e.preventDefault();
 
         console.log(userReviewTitle + " " + userReviewBody);
-        const url = "http://localhost:8083/api/v1/reviews/add";
+        const url = "http://localhost:8083/api/v1/reviews/reviews/add";
         const reviewDto = {
             title: userReviewTitle,
             body: userReviewBody,

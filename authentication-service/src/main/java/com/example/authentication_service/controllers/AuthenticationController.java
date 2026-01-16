@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.net.ssl.SSLEngineResult;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/auth")
 public class AuthenticationController {
     private final UserRepository userRepository;
 

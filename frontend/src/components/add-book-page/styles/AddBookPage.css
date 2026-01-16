@@ -86,3 +86,8 @@
 .stock-price > input:focus {
     outline-width: 0;
 }
+
+#add_book_id {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    letter-spacing: 16px;
+}

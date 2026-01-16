@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/reviews")
 public class ReviewsController {
     private final ReviewsService reviewsService;
     private final ReviewsRepository reviewsRepository;

@@ -44,7 +44,7 @@ const SecuredContent = () => {
   useEffect(() => {
     async function syncUserWithDb() {
       try {
-        const usersave_url = "http://localhost:8081/api/v1/save-user";
+        const usersave_url = "http://localhost:8081/api/v1/auth/save-user";
         console.log(keycloak.token);
         const config = {
             headers: { Authorization: `Bearer ${keycloak.token}` }
