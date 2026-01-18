@@ -1,5 +1,5 @@
-- implementare microserviciu de cautare rapida replicata cu Elastic Search  -  PENDING
-- implementare microserviciu tip api gateway
-- implementare microserviciu pentru notificari pe email(cu worker separat)
-- implementare microserviciu pentru reducerea latentei(reducere numar request-uri) - pending
-- implementare microserviciu pentru efectuarea platilor - TOCMAI LA FINAL VERE
+- implementare numar accese carte pentru fiecare carte
+- adaugare/stergere sedii de catre admin
+- implementare stergere review-uri rele de catre admin + likes/dislikes
+- testarea replicarii serviciului de notificari, nume replica + dashboard-uri separate
+- integrare front end in Docker plus COMPILARE SI RULARE COMPLETA

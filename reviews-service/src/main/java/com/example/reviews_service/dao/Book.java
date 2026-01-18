@@ -41,8 +41,11 @@ public class Book {
     )
     private String cover;
 
-    @ElementCollection
-    private List<String> genres;
+    @Column (
+            name = "genre",
+            columnDefinition = "TEXT"
+    )
+    private String genre;
 
     @Column (
             name = "first_publish_year"
@@ -64,12 +67,12 @@ public class Book {
     )
     private Double price;
 
-    public Book(String title, String author, String cover, List<String> genres, Integer first_publish_year,
+    public Book(String title, String author, String cover, String genres, Integer first_publish_year,
                 Integer stock, Double price) {
         this.title = title;
         this.author = author;
         this.cover = cover;
-        this.genres = genres;
+        this.genre = genre;
         this.first_publish_year = first_publish_year;
         this.stock = stock;
         this.price = price;
@@ -86,7 +89,7 @@ public class Book {
                 ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
                 ", cover='" + cover + '\'' +
-                ", genres=" + genres +
+                ", genres=" + genre +
                 ", first_publish_year=" + first_publish_year +
                 '}';
     }

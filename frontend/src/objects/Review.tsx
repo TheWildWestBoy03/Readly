@@ -1,4 +1,5 @@
 export default interface Review {
+    id: Number,
     title: String,
     body: String,
     rating: Number,

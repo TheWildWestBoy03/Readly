@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ public class ReviewsController {
         List<Review> reviews = this.reviewsRepository.findByBookId(bookId);
 
         List<OutputReviewDto> finalReviews;
-        finalReviews = reviews.stream().map((review) -> new OutputReviewDto(review.getUser().getUsername(), review.getTitle(), review.getBody(), review.getRating())).toList();
+        finalReviews = reviews.stream().map((review) -> new OutputReviewDto(review.getId(), review.getUser().getUsername(), review.getTitle(), review.getBody(), review.getRating())).toList();
 
         return new ResponseEntity<>(finalReviews, HttpStatus.OK);
     }
@@ -54,12 +55,6 @@ public class ReviewsController {
         } catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
-    }
-
-    @DeleteMapping("/reviews/delete/{id}")
-    public ResponseEntity<String> deleteReview(@PathVariable Long id) {
-        reviewsRepository.deleteById(id);
-        return ResponseEntity.ok().body("Review deleted successfully!");
     }
 
     @PreAuthorize("hasRole('client-admin')")
@@ -81,8 +76,18 @@ public class ReviewsController {
         List<Review> reviews = this.reviewsRepository.findAll();
 
         List<OutputReviewDto> finalReviews;
-        finalReviews = reviews.stream().map((review) -> new OutputReviewDto(review.getUser().getUsername(), review.getTitle(), review.getBody(), review.getRating())).toList();
+        finalReviews = reviews.stream().map((review) -> new OutputReviewDto(review.getId(), review.getUser().getUsername(), review.getTitle(), review.getBody(), review.getRating())).toList();
 
         return new ResponseEntity<>(finalReviews, HttpStatus.OK);
+    }
+
+    @PreAuthorize("hasRole('client-admin')")
+    @DeleteMapping("/reviews/delete/{id}")
+    public ResponseEntity<String> deleteReview(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok().body(reviewsService.deleteReview(id));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
     }
 }

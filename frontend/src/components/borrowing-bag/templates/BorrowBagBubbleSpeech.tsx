@@ -7,7 +7,7 @@ export default function BorrowBagBubbleSpeech(props: any) {
         const {keycloak} = useKeycloak();
     
         async function updateShoppingCart(item: any, pieces: number) {
-            const url = "http://localhost:8084/api/v1/shopping-cart/update/";
+            const url = "/api/v1/shopping-cart/update/";
             const serializedObject = {
                 userId: 1,
                 author: item?.author,
@@ -24,7 +24,7 @@ export default function BorrowBagBubbleSpeech(props: any) {
         }
     
         async function handleBorrowing(event : any) {
-            const url = "http://localhost:8084/api/v1/borrow/borrow";
+            const url = "/api/v1/borrow/borrow";
     
             const result = await axios.post(url, { userId: 1}, { headers: { Authorization: `Bearer ${keycloak.token}`}})
             console.log(result.data);

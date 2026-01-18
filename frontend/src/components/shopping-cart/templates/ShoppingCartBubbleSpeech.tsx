@@ -7,7 +7,7 @@ export default function ShoppingCartBubbleSpeech(props: any) {
     const {keycloak} = useKeycloak();
 
     async function updateShoppingCart(item: any, pieces: number) {
-        const url = "http://localhost:8084/api/v1/shopping-cart/update/";
+        const url = "/api/v1/shopping-cart/update/";
         const serializedObject = {
             userId: 1,
             author: item?.author,
@@ -24,7 +24,7 @@ export default function ShoppingCartBubbleSpeech(props: any) {
     }
 
     async function handlePayment(event : any) {
-        const url = "http://localhost:8084/api/v1/shopping-cart/pay";
+        const url = "/api/v1/shopping-cart/pay";
 
         const result = await axios.post(url, { userId: 1}, { headers: { Authorization: `Bearer ${keycloak.token}`}})
         console.log(result.data);

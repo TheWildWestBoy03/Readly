@@ -11,7 +11,7 @@ export default function BooksPage(){
 
     useEffect(() => {
         async function fetchBooks() : Promise<void> {
-            const booksUrl = "http://localhost:8082/api/v1/books/get-books";
+            const booksUrl = "/api/v1/books/get-books";
             const booksWrapper = await axios.get(booksUrl, { headers: { Authorization: `Bearer ${keycloak.token}` } });
             setBooks(booksWrapper.data);
 

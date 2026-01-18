@@ -1,13 +1,3 @@
--- Create a table
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    fullname VARCHAR(100) NOT NULL,
-    preferred_username VARCHAR(50) NOT NULL,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
 create table books (
     id serial primary key,
     title text not null,
@@ -18,6 +8,9 @@ create table books (
     stock integer not null,
     price numeric not null
 );
+
+ALTER TABLE books DROP CONSTRAINT books_cover_key;
+ALTER TABLE books ADD COLUMN genre TEXT;
 
 create table users (
     id serial primary key,
@@ -31,8 +24,8 @@ create table users (
 create table reviews (
     id serial primary key,
     title varchar(50) not null,
-    body varchar(50) not null,
+    body varchar(500) not null,
     rating integer check (rating < 11),
     user_id integer not null references users(id),
     book_id integer not null references books(id)
-)
+);

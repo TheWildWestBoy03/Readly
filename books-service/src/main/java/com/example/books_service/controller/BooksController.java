@@ -161,4 +161,10 @@ public class BooksController {
     public ResponseEntity<String> restockBook(@RequestBody Integer stock) {
         return new ResponseEntity<>(this.externalBooksCallService.updateAllStocks(stock), HttpStatus.OK);
     }
+
+    @PreAuthorize("hasRole('client-author')")
+    @GetMapping("/get-popularity/{title}")
+    public ResponseEntity<Long> getPopularity(@PathVariable String title) {
+        return new ResponseEntity<Long>(this.externalBooksCallService.getBookPopularity(title), HttpStatus.OK);
+    }
 }

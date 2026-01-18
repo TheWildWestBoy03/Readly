@@ -16,7 +16,7 @@ export default function AddBookPage() {
     async function handleSubmit(event: FormEvent) {
         event.preventDefault();
 
-        const url = "http://localhost:8082/api/v1/books/add-new-book";
+        const url = "/api/v1/books/add-new-book";
         const input = {
             title,
             author,

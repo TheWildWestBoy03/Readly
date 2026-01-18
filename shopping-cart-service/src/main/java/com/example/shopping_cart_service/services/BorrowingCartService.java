@@ -70,10 +70,9 @@ public class BorrowingCartService {
     }
 
     public String borrowCart(BookDto bookDto, JwtAuthenticationToken authentication) {
-        String confirmMessage = updateBookStocks(bookDto, authentication);
-
         BorrowingCart deletableBorrowingCart = borrowingCartRepository.findById(bookDto.getUserId()).orElse(null);
-        String paymentConfirmationMessage = "No Payment Confirmation";
+        String paymentConfirmationMessage = "No Borrow";
+
         if (deletableBorrowingCart != null) {
             paymentConfirmationMessage = this.notificationHandlingService.sendNotification(deletableBorrowingCart, authentication);
             BorrowedBooksSet newBorrowedBooks = new BorrowedBooksSet(bookDto.getUserId(),
@@ -84,7 +83,7 @@ public class BorrowingCartService {
             borrowedBooksSetRepository.save(newBorrowedBooks);
         }
 
-        return paymentConfirmationMessage + " " + confirmMessage;
+        return paymentConfirmationMessage;
     }
 
     public String saveBook(BookDto bookDto) {

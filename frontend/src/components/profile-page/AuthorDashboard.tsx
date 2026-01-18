@@ -11,7 +11,7 @@ export default function AdminDashboard() {
 
     useEffect(() => {
         async function fetchAuthorBooks() {
-            const url = "http://localhost:8082/api/v1/books/get-author-books";
+            const url = "/api/v1/books/get-author-books";
             const result = await axios.get(url, {headers: {Authorization: `Bearer ${keycloak.token}`}});
             setAuthorBooks(result.data);
 
@@ -32,7 +32,7 @@ export default function AdminDashboard() {
         };
         
         console.log(keycloak.token);
-        const result = await axios.post("http://localhost:8082/api/v1/books/add-books", {}, config);
+        const result = await axios.post("/api/v1/books/add-books", {}, config);
         console.log(result.data);
     }
 

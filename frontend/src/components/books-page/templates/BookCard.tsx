@@ -6,7 +6,7 @@ export default function BookCard(props: any) {
     const { keycloak } = useKeycloak();
 
     async function handleShopCartAdding() {
-        const url = "http://localhost:8084/api/v1/shopping-cart/save-book";
+        const url = "/api/v1/shopping-cart/save-book";
         const serializedObject = {
             userId: 1,
             author: book?.author,

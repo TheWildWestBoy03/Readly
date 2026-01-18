@@ -6,6 +6,7 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class OutputReviewDto {
+    private Long id;
     private String username;
     private String title;
     private String body;

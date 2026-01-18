@@ -27,8 +27,6 @@ public class ShopCartExpiredEventListener {
 
     @EventListener
     public void handleRedisKeyExpiredEvent(RedisKeyExpiredEvent<?> event) {
-        log.info("ASCULTAT PE SHOPPING CART STERS BRO -------------------------------- ");
-
         Object object =  event.getValue();
         if (object == null) {
             return;

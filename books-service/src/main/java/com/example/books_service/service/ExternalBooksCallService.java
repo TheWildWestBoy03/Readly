@@ -12,6 +12,8 @@ import com.example.books_service.dto.WorkDto;
 import com.example.books_service.repositories.StockRepository;
 import com.example.books_service.repositories.elastic.BookElasticRepository;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -20,6 +22,7 @@ import com.example.books_service.repositories.BookRepository;
 @Service
 @RequiredArgsConstructor
 public class ExternalBooksCallService {
+    private static final Logger log = LoggerFactory.getLogger(ExternalBooksCallService.class);
     private final RestClient restClient;
     private final BookRepository booksRepository;
     private final StockRepository stockRepository;
@@ -109,5 +112,15 @@ public class ExternalBooksCallService {
         this.stockRepository.saveAll(stocks);
 
         return "All updated";
+    }
+
+    public Long getBookPopularity(String title) {
+        final String titleBookQuery = "/api/v1/books/get-book-db/" + title;
+        final String uri = "http://prometheus:9090/api/v1/query?query=sum(increase(http_server_requests_seconds_count{status=\"200\", method=\"GET\", uri=" + "\"" + titleBookQuery + "\"" + "}[5m]))";
+
+        Long accesses = restClient.get()
+                .uri(uri).retrieve().body(Long.class);
+        log.info("ACCESS", "Accessele tuturor aici sunt: " + accesses);
+        return accesses;
     }
 }

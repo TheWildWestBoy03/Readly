@@ -31,7 +31,6 @@ public class Book {
 
     @Column (
             name = "cover",
-            unique = true,
             columnDefinition = "TEXT"
     )
     private String cover;
@@ -43,7 +42,7 @@ public class Book {
     private String genre;
 
     @Column (
-            name = "publish_year"
+            name = "first_publish_year"
     )
     private Integer first_publish_year;
 

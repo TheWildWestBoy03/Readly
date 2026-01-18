@@ -31,7 +31,7 @@ export default function Header() {
 
     async function displayShoppingCart() {
         const userId = 1;
-        const url = "http://localhost:8084/api/v1/shopping-cart/get/" + userId;
+        const url = "/api/v1/shopping-cart/get/" + userId;
 
         const result = await axios.get(url, { headers: { Authorization: `Bearer ${keycloak.token}`}});
         const data = result.data;
@@ -44,7 +44,7 @@ export default function Header() {
 
     async function displayBorrowingBag() {
         const userId = 1;
-        const url = "http://localhost:8084/api/v1/borrow/get-borrowings";
+        const url = "/api/v1/borrow/get-borrowings";
         const result = await axios.get(url, { headers: {Authorization: `Bearer ${keycloak.token}`}, params: { userId }});
         const data = result.data;
 

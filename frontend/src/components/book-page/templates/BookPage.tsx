@@ -17,10 +17,11 @@ export default function BookPage() {
     const [ userLeavingReview, setUserLeavingReview ] = useState<boolean>(false);
     const [ reviewContainerStyle, setReviewContainerStyle ] = useState({});
     const [ reviews, setReviews ] = useState<Review[]>([]);
+    const [loaded, setLoaded] = useState<boolean>(false);
 
     useEffect(() => {
         async function fetchBook() {
-            const url = "http://localhost:8082/api/v1/books/get-book-db/" + bookName;
+            const url = "/api/v1/books/get-book-db/" + bookName;
             console.log(url);
             const jwt = keycloak.token;
             const headers = {
@@ -36,7 +37,7 @@ export default function BookPage() {
         }
 
         async function fetchReviews() {
-            const url = "http://localhost:8083/api/v1/reviews/books/" + book?.id;
+            const url = "/api/v1/reviews/reviews/books/" + book?.id;
             const result = await axios.get(url, {headers : { Authorization: `Bearer ${keycloak.token}`}});
 
             const data = result.data;
@@ -47,6 +48,8 @@ export default function BookPage() {
 
         fetchBook();
         fetchReviews();
+
+        setLoaded(true);
     }, [keycloak.authenticated, book?.id]);
 
     function handleChildData(data : any) {
@@ -54,7 +57,7 @@ export default function BookPage() {
     }
 
     async function handleBorrowBagAdding() {
-        const url = "http://localhost:8084/api/v1/borrow/save-book";
+        const url = "/api/v1/borrow/save-book";
         const serializedObject = {
             userId: 1,
             author: book?.author,
@@ -75,8 +78,9 @@ export default function BookPage() {
         window.location.reload();
     }
 
-    return (
-        <div className='book-page-container'>
+    function checkLoadingStatus() {
+        if (loaded === true) {
+            return (<div className='book-page-container'>
             <div className='book-details-container'>
                 <img src={book?.cover} className='cover-image'></img>
                 <div className='book-details'>
@@ -108,7 +112,17 @@ export default function BookPage() {
                     return <ReviewPiece review={review}></ReviewPiece>
                 })}
             </div>
+        </div>)
+        }
+
+        return (
+            <div className='book-page-container'>
+                Loading
         </div>
-        
+        )
+    }
+
+    return (
+        checkLoadingStatus()
     )
 }

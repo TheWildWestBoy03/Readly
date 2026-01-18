@@ -39,3 +39,15 @@ scrape_configs:
       - targets: ['books-service:8082']
         labels:
           application: "My Spring Boot Application"
+  - job_name: 'Notification Replica Retrieval'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['notifications-service:8085']
+        labels:
+          application: "Notification Replica Retrieval"
+    dns_sd_configs:
+      - names:
+          - 'tasks.notifications-service'
+        type: 'A'
+        port: 8085
