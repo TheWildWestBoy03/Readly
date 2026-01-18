@@ -31,7 +31,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/static/**").permitAll()
                         .requestMatchers("/api/v1/login", "/api/v1/callback", "/api/v1/logout").permitAll()
-                        .requestMatchers("/api/v1/reviews/books/**", "/api/v1/reviews/users/**").permitAll()
+                        .requestMatchers("/api/v1/reviews/reviews/books/**", "/api/v1/reviews/reviews/users/**").permitAll()
                         .requestMatchers("/actuator/prometheus").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer((oauth2) -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter)));

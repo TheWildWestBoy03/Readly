@@ -1,9 +1,13 @@
+drop table if exists books cascade;
+drop table if exists users cascade;
+drop table if exists reviews cascade;
+
 create table books (
     id serial primary key,
     title text not null,
     publish_year integer,
     author text not null,
-    genre text,
+    genre text not null,
     cover text not null,
     stock integer not null,
     price numeric not null

@@ -23,14 +23,8 @@ export default function BookPage() {
         async function fetchBook() {
             const url = "/api/v1/books/get-book-db/" + bookName;
             console.log(url);
-            const jwt = keycloak.token;
-            const headers = {
-                headers: {
-                    Authorization: `Bearer ${jwt}`
-                }
-            };
 
-            const result = await axios.get(url, headers);
+            const result = await axios.get(url);
             setBook(result.data as Book);
 
             console.log(result.data);
@@ -56,6 +50,27 @@ export default function BookPage() {
         setUserLeavingReview(data);
     }
 
+    async function handleShoppingCart() {
+        const url = "/api/v1/shopping-cart/save-book";
+        const serializedObject = {
+            userId: 1,
+            author: book?.author,
+            title: book?.title,
+            cover: book?.cover,
+            price: book?.price,
+            stock: 1,
+            id: book?.id
+        };
+
+        const result = await axios.post(url, serializedObject, { headers: { Authorization: `Bearer ${keycloak.token}`}})
+        console.log(result);
+
+        if (result.status === 200) {
+            console.log("Item adaugat cu succes in cosul de cumparaturi");
+        }
+
+        window.location.reload();
+    }
     async function handleBorrowBagAdding() {
         const url = "/api/v1/borrow/save-book";
         const serializedObject = {
@@ -91,7 +106,7 @@ export default function BookPage() {
                         <h4 className='book-price'>{Number(book?.price.toFixed(2))} lei</h4>
                     </div>
                     <div className='btn-container-book'>
-                        <button>Add to Cart</button>
+                        <button onClick={() => handleShoppingCart()}>Add to Cart</button>
                         <button onClick={() => handleBorrowBagAdding()}>Proceed to Borrow</button>
                     </div>
                 </div>
